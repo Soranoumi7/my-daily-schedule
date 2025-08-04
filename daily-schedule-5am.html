@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Schedule - 5 AM Wake Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><radialGradient id="a" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="20" fill="url(%23a)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 12px;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .schedule-content {
+            padding: 50px 40px;
+        }
+
+        .time-block {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 18px;
+            transition: all 0.3s ease;
+            border-left: 6px solid;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .time-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.4) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .time-block:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .time-block:hover::before {
+            opacity: 1;
+        }
+
+        .japanese { 
+            background: linear-gradient(135deg, #ffebee 0%, #fce4ec 100%); 
+            border-left-color: #e91e63;
+        }
+        .exercise { 
+            background: linear-gradient(135deg, #e8f5e8 0%, #f1f8e9 100%); 
+            border-left-color: #4caf50;
+        }
+        .college { 
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%); 
+            border-left-color: #2196f3;
+        }
+        .programming { 
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%); 
+            border-left-color: #ff9800;
+        }
+        .entertainment { 
+            background: linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%); 
+            border-left-color: #9c27b0;
+        }
+        .meals { 
+            background: linear-gradient(135deg, #e0f2f1 0%, #e8f5e8 100%); 
+            border-left-color: #00bcd4;
+        }
+        .personal { 
+            background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e8 100%); 
+            border-left-color: #8bc34a;
+        }
+
+        .time {
+            font-size: 1.5em;
+            font-weight: 800;
+            color: #1a1a1a;
+            min-width: 130px;
+            margin-right: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .activity {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .activity-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .activity-desc {
+            color: #4a5568;
+            font-size: 1.05em;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .duration {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.95em;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .motivational-quote {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 35px;
+            margin: 40px 0;
+            border-radius: 20px;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.2em;
+            color: #8b4513;
+            border: 3px solid rgba(222, 184, 135, 0.3);
+            box-shadow: 0 8px 25px rgba(252, 182, 159, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .motivational-quote::before {
+            content: '"';
+            font-size: 4em;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .motivational-quote::after {
+            content: '"';
+            font-size: 4em;
+            position: absolute;
+            bottom: -10px;
+            right: 20px;
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 1em;
+            font-weight: 300;
+        }
+
+        @media print {
+            body { 
+                background: white; 
+                padding: 0; 
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .container { 
+                box-shadow: none; 
+                margin: 0; 
+                border-radius: 0;
+            }
+            .time-block {
+                break-inside: avoid;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .schedule-content {
+                padding: 30px 20px;
+            }
+            
+            .time-block {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .time {
+                margin-right: 0;
+                margin-bottom: 15px;
+                min-width: auto;
+            }
+            
+            .duration {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌅 Daily Schedule - Early Bird Edition</h1>
+            <p>5:00 AM Wake Up | Rise & Conquer Your Dreams</p>
+        </div>
+
+        <div class="schedule-content">
+            <div class="time-block personal">
+                <div class="time">5:00 AM</div>
+                <div class="activity">
+                    <div class="activity-title">🌅 Wake Up & Morning Rituals</div>
+                    <div class="activity-desc">Fresh start, hydration, mindful breathing, set daily intentions</div>
+                </div>
+                <div class="duration">30 min</div>
+            </div>
+
+            <div class="time-block japanese">
+                <div class="time">5:30 AM</div>
+                <div class="activity">
+                    <div class="activity-title">🇯🇵 Duolingo Japanese Mastery</div>
+                    <div class="activity-desc">Intensive language immersion - vocabulary, grammar, listening, speaking practice</div>
+                </div>
+                <div class="duration">1 hour</div>
+            </div>
+
+            <div class="time-block exercise">
+                <div class="time">6:30 AM</div>
+                <div class="activity">
+                    <div class="activity-title">💪 Power Workout Session</div>
+                    <div class="activity-desc">Your personalized 30-minute routine - strength, cardio, flexibility training</div>
+                </div>
+                <div class="duration">30 min</div>
+            </div>
+
+            <div class="time-block meals">
+                <div class="time">7:00 AM</div>
+                <div class="activity">
+                    <div class="activity-title">🍳 Breakfast & Preparation</div>
+                    <div class="activity-desc">Nutritious breakfast, shower, dress for success, prepare for the day</div>
+                </div>
+                <div class="duration">1 hour</div>
+            </div>
+
+            <div class="time-block college">
+                <div class="time">8:00 AM</div>
+                <div class="activity">
+                    <div class="activity-title">📚 College Study Deep Dive</div>
+                    <div class="activity-desc">Focused academic work - lectures, assignments, research, note-taking</div>
+                </div>
+                <div class="duration">4 hours</div>
+            </div>
+
+            <div class="time-block meals">
+                <div class="time">12:00 PM</div>
+                <div class="activity">
+                    <div class="activity-title">🍽️ Lunch & Recharge</div>
+                    <div class="activity-desc">Healthy meal, mental break, light walk, prepare for afternoon</div>
+                </div>
+                <div class="duration">1 hour</div>
+            </div>
+
+            <div class="time-block programming">
+                <div class="time">1:00 PM</div>
+                <div class="activity">
+                    <div class="activity-title">💻 Programming & Code Mastery</div>
+                    <div class="activity-desc">Hands-on coding, tutorials, projects, problem-solving, skill building</div>
+                </div>
+                <div class="duration">3 hours</div>
+            </div>
+
+            <div class="time-block meals">
+                <div class="time">4:00 PM</div>
+                <div class="activity">
+                    <div class="activity-title">☕ Power Break</div>
+                    <div class="activity-desc">Healthy snack, hydration, brief meditation or stretch</div>
+                </div>
+                <div class="duration">30 min</div>
+            </div>
+
+            <div class="time-block college">
+                <div class="time">4:30 PM</div>
+                <div class="activity">
+                    <div class="activity-title">📖 Extended Study Session</div>
+                    <div class="activity-desc">Review materials, homework completion, exam preparation</div>
+                </div>
+                <div class="duration">2 hours</div>
+            </div>
+
+            <div class="time-block meals">
+                <div class="time">6:30 PM</div>
+                <div class="activity">
+                    <div class="activity-title">🍽️ Dinner Time</div>
+                    <div class="activity-desc">Wholesome evening meal, family time, social connection</div>
+                </div>
+                <div class="duration">1 hour</div>
+            </div>
+
+            <div class="time-block entertainment">
+                <div class="time">7:30 PM</div>
+                <div class="activity">
+                    <div class="activity-title">🎬 Movie & Entertainment</div>
+                    <div class="activity-desc">Relaxation time, movie watching, unwind and decompress</div>
+                </div>
+                <div class="duration">2 hours</div>
+            </div>
+
+            <div class="time-block personal">
+                <div class="time">9:30 PM</div>
+                <div class="activity">
+                    <div class="activity-title">🌙 Evening Reflection</div>
+                    <div class="activity-desc">Journal, plan tomorrow, gratitude practice, prepare for rest</div>
+                </div>
+                <div class="duration">30 min</div>
+            </div>
+
+            <div class="motivational-quote">
+                Success is the sum of small efforts repeated day in and day out. Your consistency today builds your extraordinary tomorrow.
+            </div>
+        </div>
+
+        <div class="footer">
+            Crafted for Excellence | Soranoumi7's Journey to Success | Daily Consistency = Lifetime Achievement
+        </div>
+    </div>
+</body>
+</html>
